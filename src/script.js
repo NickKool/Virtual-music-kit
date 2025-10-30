@@ -32,15 +32,103 @@ let keys = [
 
 for (let key of keys) {
   let keyPiano = document.createElement('div');
-  keyPiano.textContent = key.name;
   keyPiano.style.display = 'flex';
-  keyPiano.style.alignItems = 'end';
-  keyPiano.style.justifyContent = 'center';
+  keyPiano.style.flexDirection = 'column';
+  keyPiano.style.alignItems = 'center';
+  keyPiano.style.justifyContent = 'flex-end';
   keyPiano.style.width = '50px';
   keyPiano.style.height = '300px';
   keyPiano.style.background = 'white';
   keyPiano.style.border = ' 2px solid black';
   keyPiano.style.borderRadius = '5px';
+  keyPiano.style.boxShadow = '0 10px 10px grey';
+  keyPiano.style.cursor = 'pointer';
 
+  let keyPianoEdit = document.createElement('span');
+  keyPianoEdit.textContent = '✎';
+  keyPianoEdit.fontSize = '12px';
+
+  let editBlockNote = document.createElement('div');
+  editBlockNote.style.display = 'none';
+  editBlockNote.style.position = 'fixed';
+  editBlockNote.style.top = '0';
+  editBlockNote.style.left = '0';
+  editBlockNote.style.width = '100vw';
+  editBlockNote.style.height = '100vh';
+  editBlockNote.style.justifyContent = 'center';
+  editBlockNote.style.alignItems = 'center';
+  editBlockNote.style.backgroundColor = '#22222299';
+  editBlockNote.style.zIndex = '9999';
+
+  let editBlock = document.createElement('div');
+  editBlock.style.display = 'flex';
+  editBlock.style.alignItems = 'center';
+  editBlock.style.flexDirection = 'column';
+  editBlock.style.padding = '60px';
+  editBlock.style.backgroundColor = 'white';
+
+  keyPianoEdit.addEventListener('click', () => {
+    editBlockNote.style.display = 'flex';
+    inputEdit.focus();
+  });
+
+  let h3Edit = document.createElement('h3');
+  h3Edit.textContent = 'Note key editor';
+  h3Edit.style.margin = '16px 0 16px 0';
+
+  let inputEdit = document.createElement('input');
+  inputEdit.type = 'text';
+  inputEdit.value = key.key.toUpperCase();
+
+  inputEdit.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const newKey = inputEdit.value.toUpperCase();
+
+      if (newKey === key.key.toUpperCase()) {
+        inputEdit.value = key.key.toUpperCase();
+        editBlockNote.style.display = 'none';
+        return;
+      }
+
+      if (newKey === '') {
+        inputEdit.value = key.key.toUpperCase();
+        editBlockNote.style.display = 'none';
+        return;
+      }
+
+      if (newKey.length > 1) {
+        inputEdit.value = 'Only one key allowed!';
+        return;
+      }
+
+      for (let k of keys) {
+        if (k.key.toUpperCase() === newKey) {
+          inputEdit.value = 'This key already exists!';
+          return;
+        }
+      }
+      key.key = newKey;
+      inputEdit.value = key.key;
+      editBlockNote.style.display = 'none';
+    }
+  });
+
+  let saveHepl = document.createElement('span');
+  saveHepl.textContent = 'for save press Enter';
+  saveHepl.style.fontSize = '8px';
+  saveHepl.style.marginTop = '8px';
+
+  let keyPianoNote = document.createElement('div');
+  keyPianoNote.textContent = key.name;
+
+  keyPiano.appendChild(keyPianoEdit);
+
+  keyPiano.appendChild(editBlockNote);
+  editBlockNote.appendChild(editBlock);
+  editBlock.appendChild(h3Edit);
+  editBlock.appendChild(inputEdit);
+  editBlock.appendChild(saveHepl);
+
+  keyPiano.appendChild(keyPianoNote);
   pianoKeys.appendChild(keyPiano);
 }
