@@ -147,17 +147,16 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
       return;
     }
 
+    if (newKey.length > 1) {
+      return;
+    }
+
     for (let k of keys) {
       if (k.key.toUpperCase() === newKey) {
         inputEdit.value = 'This key already exists!';
         sound(550);
         return;
       }
-    }
-
-    if (newKey.length > 1) {
-      inputEdit.value = 'Only one key allowed!';
-      return;
     }
 
     key.key = newKey;
