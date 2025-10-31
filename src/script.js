@@ -50,6 +50,9 @@ for (let key of keys) {
   keyPianoEdit.textContent = '✎';
   keyPianoEdit.fontSize = '12px';
 
+  let keyPianoNote = document.createElement('div');
+  keyPianoNote.textContent = key.key;
+
   let editBlockNote = document.createElement('div');
   editBlockNote.style.display = 'none';
   editBlockNote.style.position = 'fixed';
@@ -105,6 +108,7 @@ for (let key of keys) {
       }
       key.key = newKey;
       inputEdit.value = key.key;
+      keyPianoNote.textContent = key.key;
       editBlockNote.style.display = 'none';
     }
   });
@@ -113,9 +117,6 @@ for (let key of keys) {
   saveHepl.textContent = 'for save press Enter';
   saveHepl.style.fontSize = '8px';
   saveHepl.style.marginTop = '8px';
-
-  let keyPianoNote = document.createElement('div');
-  keyPianoNote.textContent = key.name;
 
   //add in html
   keyPiano.appendChild(keyPianoEdit);
