@@ -86,13 +86,7 @@ for (let key of keys) {
     if (e.key === 'Enter') {
       const newKey = inputEdit.value.toUpperCase();
 
-      if (newKey === key.key.toUpperCase()) {
-        inputEdit.value = key.key.toUpperCase();
-        editBlockNote.style.display = 'none';
-        return;
-      }
-
-      if (newKey === '') {
+      if (newKey === key.key.toUpperCase() || newKey === '') {
         inputEdit.value = key.key.toUpperCase();
         editBlockNote.style.display = 'none';
         return;
