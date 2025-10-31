@@ -86,11 +86,16 @@ for (let key of keys) {
   inputEdit.value = key.key.toUpperCase();
 
   //event editBlock
+
+  inputEdit.addEventListener('input', () => {
+    inputEdit.value = inputEdit.value.replace(/[А-Яа-яЁё]/g, '');
+  });
+
   inputEdit.addEventListener('keydown', (e) => {
     eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote);
   });
 
-  inputEdit.addEventListener('blur', (e) => {
+  document.addEventListener('keydown', (e) => {
     eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote);
   });
 
@@ -114,7 +119,7 @@ for (let key of keys) {
 
 //edit block
 function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
-  if (e.key === 'Enter' || e.type === 'blur') {
+  if (e.key === 'Enter') {
     const newKey = inputEdit.value.toUpperCase();
 
     if (newKey === key.key.toUpperCase() || newKey === '') {
