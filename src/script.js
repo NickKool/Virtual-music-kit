@@ -20,6 +20,7 @@ pianoKeys.style.display = 'flex';
 pianoKeys.style.gap = '8px';
 document.body.appendChild(pianoKeys);
 
+//keys-notes
 let keys = [
   { name: 'C', key: 'A' },
   { name: 'D', key: 'S' },
@@ -30,6 +31,7 @@ let keys = [
   { name: 'B', key: 'J' },
 ];
 
+//key
 for (let key of keys) {
   let keyPiano = document.createElement('div');
   keyPiano.style.display = 'flex';
@@ -121,6 +123,7 @@ for (let key of keys) {
   let keyPianoNote = document.createElement('div');
   keyPianoNote.textContent = key.name;
 
+  //add in html
   keyPiano.appendChild(keyPianoEdit);
 
   keyPiano.appendChild(editBlockNote);
