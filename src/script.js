@@ -147,20 +147,39 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
       return;
     }
 
+    for (let k of keys) {
+      if (k.key.toUpperCase() === newKey) {
+        inputEdit.value = 'This key already exists!';
+        sound(550);
+        return;
+      }
+    }
+
     if (newKey.length > 1) {
       inputEdit.value = 'Only one key allowed!';
       return;
     }
 
-    for (let k of keys) {
-      if (k.key.toUpperCase() === newKey) {
-        inputEdit.value = 'This key already exists!';
-        return;
-      }
-    }
     key.key = newKey;
     inputEdit.value = key.key;
     keyPianoNote.textContent = key.key;
     editBlockNote.style.display = 'none';
   }
+}
+
+function sound(s) {
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const oscillator = audioCtx.createOscillator();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(s, audioCtx.currentTime);
+
+  const gainNode = audioCtx.createGain();
+  gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime + 0.2);
 }
