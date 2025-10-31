@@ -22,13 +22,13 @@ document.body.appendChild(pianoKeys);
 
 //keys-notes
 let keys = [
-  { key: 'A' },
-  { key: 'S' },
-  { key: 'D' },
-  { key: 'F' },
-  { key: 'G' },
-  { key: 'H' },
-  { key: 'J' },
+  { key: 'A', soundKey: '261.63' },
+  { key: 'S', soundKey: '293.66' },
+  { key: 'D', soundKey: '329.63' },
+  { key: 'F', soundKey: '349.23' },
+  { key: 'G', soundKey: '392.00' },
+  { key: 'H', soundKey: '440.00' },
+  { key: 'J', soundKey: '493.88' },
 ];
 
 //key
@@ -113,14 +113,31 @@ for (let key of keys) {
     keyPiano.style.background = 'white';
   });
 
+  // hover and play sound
+
   keyPiano.addEventListener('mousedown', () => {
     keyPiano.style.background = '#5b627e';
     keyPiano.style.boxShadow = '';
+    sound(key.soundKey);
   });
 
   keyPiano.addEventListener('mouseup', () => {
     keyPiano.style.background = 'white';
     keyPiano.style.boxShadow = '0 10px 10px grey';
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toUpperCase() === key.key && !e.repeat) {
+      keyPiano.style.background = '#5b627e';
+      keyPiano.style.boxShadow = '';
+      sound(key.soundKey);
+    }
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.key.toUpperCase() === key.key) {
+      keyPiano.style.background = 'white';
+      keyPiano.style.boxShadow = '0 10px 10px grey';
+    }
   });
 
   //add in html
@@ -166,9 +183,10 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
   }
 }
 
-function sound(s) {
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+//play sound
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
+function sound(s) {
   const oscillator = audioCtx.createOscillator();
   oscillator.type = 'sine';
   oscillator.frequency.setValueAtTime(s, audioCtx.currentTime);
