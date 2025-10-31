@@ -22,13 +22,13 @@ document.body.appendChild(pianoKeys);
 
 //keys-notes
 let keys = [
-  { name: 'C', key: 'A' },
-  { name: 'D', key: 'S' },
-  { name: 'E', key: 'D' },
-  { name: 'F', key: 'F' },
-  { name: 'G', key: 'G' },
-  { name: 'A', key: 'H' },
-  { name: 'B', key: 'J' },
+  { key: 'A' },
+  { key: 'S' },
+  { key: 'D' },
+  { key: 'F' },
+  { key: 'G' },
+  { key: 'H' },
+  { key: 'J' },
 ];
 
 //key
@@ -85,32 +85,13 @@ for (let key of keys) {
   inputEdit.type = 'text';
   inputEdit.value = key.key.toUpperCase();
 
+  //event editBlock
   inputEdit.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const newKey = inputEdit.value.toUpperCase();
+    eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote);
+  });
 
-      if (newKey === key.key.toUpperCase() || newKey === '') {
-        inputEdit.value = key.key.toUpperCase();
-        editBlockNote.style.display = 'none';
-        return;
-      }
-
-      if (newKey.length > 1) {
-        inputEdit.value = 'Only one key allowed!';
-        return;
-      }
-
-      for (let k of keys) {
-        if (k.key.toUpperCase() === newKey) {
-          inputEdit.value = 'This key already exists!';
-          return;
-        }
-      }
-      key.key = newKey;
-      inputEdit.value = key.key;
-      keyPianoNote.textContent = key.key;
-      editBlockNote.style.display = 'none';
-    }
+  inputEdit.addEventListener('blur', (e) => {
+    eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote);
   });
 
   let saveHepl = document.createElement('span');
@@ -129,4 +110,33 @@ for (let key of keys) {
 
   keyPiano.appendChild(keyPianoNote);
   pianoKeys.appendChild(keyPiano);
+}
+
+//edit block
+function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
+  if (e.key === 'Enter' || e.type === 'blur') {
+    const newKey = inputEdit.value.toUpperCase();
+
+    if (newKey === key.key.toUpperCase() || newKey === '') {
+      inputEdit.value = key.key.toUpperCase();
+      editBlockNote.style.display = 'none';
+      return;
+    }
+
+    if (newKey.length > 1) {
+      inputEdit.value = 'Only one key allowed!';
+      return;
+    }
+
+    for (let k of keys) {
+      if (k.key.toUpperCase() === newKey) {
+        inputEdit.value = 'This key already exists!';
+        return;
+      }
+    }
+    key.key = newKey;
+    inputEdit.value = key.key;
+    keyPianoNote.textContent = key.key;
+    editBlockNote.style.display = 'none';
+  }
 }
