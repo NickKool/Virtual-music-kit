@@ -104,6 +104,25 @@ for (let key of keys) {
   saveHepl.style.fontSize = '8px';
   saveHepl.style.marginTop = '8px';
 
+  //hover effect
+
+  keyPiano.addEventListener('mouseover', () => {
+    keyPiano.style.background = '#919db7';
+  });
+  keyPiano.addEventListener('mouseout', () => {
+    keyPiano.style.background = 'white';
+  });
+
+  keyPiano.addEventListener('mousedown', () => {
+    keyPiano.style.background = '#5b627e';
+    keyPiano.style.boxShadow = '';
+  });
+
+  keyPiano.addEventListener('mouseup', () => {
+    keyPiano.style.background = 'white';
+    keyPiano.style.boxShadow = '0 10px 10px grey';
+  });
+
   //add in html
   keyPiano.appendChild(keyPianoEdit);
 
