@@ -126,7 +126,13 @@ for (let key of keys) {
     keyPiano.style.boxShadow = '0 10px 10px grey';
   });
 
+  let pressKey = false;
+
   document.addEventListener('keydown', (e) => {
+    if (pressKey) {
+      return;
+    }
+    pressKey = true;
     if (e.code === key.code && !e.repeat) {
       keyPiano.style.background = '#5b627e';
       keyPiano.style.boxShadow = '';
@@ -134,6 +140,7 @@ for (let key of keys) {
     }
   });
   document.addEventListener('keyup', (e) => {
+    pressKey = false;
     if (e.code === key.code) {
       keyPiano.style.background = 'white';
       keyPiano.style.boxShadow = '0 10px 10px grey';
