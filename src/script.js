@@ -12,12 +12,27 @@ document.body.style.fontFamily = 'Roboto, sans-serif';
 // title
 let h1 = document.createElement('h1');
 h1.textContent = 'Virtual piano';
-document.body.appendChild(h1);
+h1.style.marginBottom = '24px';
 
 //container for piano-keys
 let pianoKeys = document.createElement('div');
 pianoKeys.style.display = 'flex';
 pianoKeys.style.gap = '8px';
+
+//write music
+
+let writeMusic = document.createElement('div');
+writeMusic.style.display = 'flex';
+writeMusic.style.flexDirection = 'column';
+writeMusic.alignItems = 'center';
+
+let titleWriteMusic = document.createElement('h2');
+titleWriteMusic.textContent = 'Write your own music';
+titleWriteMusic.style.marginTop = '36px';
+
+let inputWriteMusic = document.createElement('input');
+inputWriteMusic.type = 'text';
+inputWriteMusic.style.borderRadius = '5px';
 
 //keys-notes
 let keys = [
@@ -72,6 +87,7 @@ for (let key of keys) {
   editBlock.style.flexDirection = 'column';
   editBlock.style.padding = '60px';
   editBlock.style.backgroundColor = 'white';
+  editBlock.style.borderRadius = '5px';
 
   keyPianoEdit.addEventListener('click', () => {
     editBlockNote.style.display = 'flex';
@@ -84,6 +100,7 @@ for (let key of keys) {
 
   let inputEdit = document.createElement('input');
   inputEdit.type = 'text';
+  inputEdit.style.borderRadius = '5px';
   inputEdit.value = key.key.toUpperCase();
 
   //event editBlock
@@ -148,19 +165,12 @@ for (let key of keys) {
     }
   });
 
-  //write music
-
-  let writeMusic = document.createElement('div');
-  writeMusic.style.display = 'flex';
-  writeMusic.style.flexDirection = 'colums';
-  writeMusic.alignItems = 'center';
-
-  let titleWriteMusic = document.createElement('h2');
-  titleWriteMusic.textContent = 'write your own music';
-  titleWriteMusic.textTransorm = 'uppercase';
-
   //add in html base block
+  document.body.appendChild(h1);
   document.body.appendChild(pianoKeys);
+  document.body.appendChild(writeMusic);
+
+  //html div Keys
   pianoKeys.appendChild(keyPiano);
   keyPiano.appendChild(keyPianoNote);
 
@@ -174,6 +184,8 @@ for (let key of keys) {
   editBlock.appendChild(saveHepl);
 
   //html div write music
+  writeMusic.appendChild(titleWriteMusic);
+  writeMusic.appendChild(inputWriteMusic);
 }
 
 //Function
