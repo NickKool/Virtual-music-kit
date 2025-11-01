@@ -18,7 +18,6 @@ document.body.appendChild(h1);
 let pianoKeys = document.createElement('div');
 pianoKeys.style.display = 'flex';
 pianoKeys.style.gap = '8px';
-document.body.appendChild(pianoKeys);
 
 //keys-notes
 let keys = [
@@ -52,6 +51,8 @@ for (let key of keys) {
 
   let keyPianoNote = document.createElement('div');
   keyPianoNote.textContent = key.key;
+
+  //edit block
 
   let editBlockNote = document.createElement('div');
   editBlockNote.style.display = 'none';
@@ -147,7 +148,23 @@ for (let key of keys) {
     }
   });
 
-  //add in html
+  //write music
+
+  let writeMusic = document.createElement('div');
+  writeMusic.style.display = 'flex';
+  writeMusic.style.flexDirection = 'colums';
+  writeMusic.alignItems = 'center';
+
+  let titleWriteMusic = document.createElement('h2');
+  titleWriteMusic.textContent = 'write your own music';
+  titleWriteMusic.textTransorm = 'uppercase';
+
+  //add in html base block
+  document.body.appendChild(pianoKeys);
+  pianoKeys.appendChild(keyPiano);
+  keyPiano.appendChild(keyPianoNote);
+
+  //html div keys
   keyPiano.appendChild(keyPianoEdit);
 
   keyPiano.appendChild(editBlockNote);
@@ -156,12 +173,17 @@ for (let key of keys) {
   editBlock.appendChild(inputEdit);
   editBlock.appendChild(saveHepl);
 
-  keyPiano.appendChild(keyPianoNote);
-  pianoKeys.appendChild(keyPiano);
+  //html div write music
 }
+
+//Function
 
 //edit block
 function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
+  if (e.key !== 'Enter') {
+    inputEdit.dataset.lastCode = e.code;
+    return;
+  }
   if (e.key === 'Enter') {
     const newKey = inputEdit.value.toUpperCase();
 
@@ -182,7 +204,7 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
         return;
       }
     }
-
+    key.code = inputEdit.dataset.lastCode || key.code;
     key.key = newKey;
     inputEdit.value = key.key;
     keyPianoNote.textContent = key.key;
