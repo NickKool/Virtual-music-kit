@@ -22,13 +22,13 @@ document.body.appendChild(pianoKeys);
 
 //keys-notes
 let keys = [
-  { key: 'A', soundKey: '261.63' },
-  { key: 'S', soundKey: '293.66' },
-  { key: 'D', soundKey: '329.63' },
-  { key: 'F', soundKey: '349.23' },
-  { key: 'G', soundKey: '392.00' },
-  { key: 'H', soundKey: '440.00' },
-  { key: 'J', soundKey: '493.88' },
+  { key: 'A', code: 'KeyA', soundKey: '261.63' },
+  { key: 'S', code: 'KeyS', soundKey: '293.66' },
+  { key: 'D', code: 'KeyD', soundKey: '329.63' },
+  { key: 'F', code: 'KeyF', soundKey: '349.23' },
+  { key: 'G', code: 'KeyG', soundKey: '392.00' },
+  { key: 'H', code: 'KeyH', soundKey: '440.00' },
+  { key: 'J', code: 'KeyJ', soundKey: '493.88' },
 ];
 
 //key
@@ -127,14 +127,14 @@ for (let key of keys) {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key.toUpperCase() === key.key && !e.repeat) {
+    if (e.code === key.code && !e.repeat) {
       keyPiano.style.background = '#5b627e';
       keyPiano.style.boxShadow = '';
       sound(key.soundKey);
     }
   });
   document.addEventListener('keyup', (e) => {
-    if (e.key.toUpperCase() === key.key) {
+    if (e.code === key.code) {
       keyPiano.style.background = 'white';
       keyPiano.style.boxShadow = '0 10px 10px grey';
     }
