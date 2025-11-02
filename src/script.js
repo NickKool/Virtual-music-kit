@@ -73,7 +73,7 @@ let keys = [
 
 //key
 // eslint-disable-next-line no-unused-vars
-let writeInput = [];
+let pressKey = false;
 let isEditing = false;
 for (let key of keys) {
   let keyPiano = document.createElement('div');
@@ -198,35 +198,6 @@ for (let key of keys) {
     }
   });
 
-  //write music
-
-  inputWriteMusic.addEventListener('keydown', (e) => {
-    const maxLength = keys.length * 2;
-    if (e.code === key.code) {
-      pressKey = true;
-    }
-    if (
-      e.key === 'Backspace' ||
-      e.key === 'Delete' ||
-      e.key === 'ArrowLeft' ||
-      e.key === 'ArrowRight'
-    ) {
-      return;
-    }
-    if (e.key.toUpperCase() !== key.key) {
-      e.preventDefault();
-      return;
-    }
-
-    if (inputWriteMusic.value.length >= maxLength) {
-      e.preventDefault();
-      return;
-    }
-    inputWriteMusic.value += key.key;
-    e.preventDefault();
-    writeInput.push(inputWriteMusic.value);
-  });
-
   //add in html base block
   document.body.appendChild(h1);
   document.body.appendChild(pianoKeys);
@@ -251,7 +222,44 @@ for (let key of keys) {
   writeMusic.appendChild(inputHepl);
   writeMusic.appendChild(buttonWrite);
 }
-console.log(writeInput);
+
+inputWriteMusic.addEventListener('keydown', (e) => {
+  let keyKey = keys.find((k) => k.key === e.key.toUpperCase());
+  const maxLength = keys.length * 2;
+  if (
+    e.key === 'Backspace' ||
+    e.key === 'Delete' ||
+    e.key === 'ArrowLeft' ||
+    e.key === 'ArrowRight'
+  ) {
+    return;
+  }
+  if (!keyKey) {
+    e.preventDefault();
+    return;
+  }
+
+  if (inputWriteMusic.value.length >= maxLength) {
+    e.preventDefault();
+    return;
+  }
+  inputWriteMusic.value += keyKey.key;
+  e.preventDefault();
+});
+buttonWrite.addEventListener('click', () => {
+  let writeMusicArray = inputWriteMusic.value.split('');
+  let start = 0;
+  const interval = 400;
+  writeMusicArray.forEach((music) => {
+    let keyKey = keys.find((k) => k.key === music);
+    if (keyKey) {
+      setTimeout(() => {
+        sound(keyKey.soundKey);
+      }, start);
+      start += interval;
+    }
+  });
+});
 
 //Function
 
