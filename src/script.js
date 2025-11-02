@@ -1,5 +1,6 @@
 /* eslint-disable comma-dangle */
 // style for bode
+
 document.body.style.display = 'flex';
 document.body.style.flexDirection = 'column';
 document.body.style.alignItems = 'center';
@@ -24,7 +25,7 @@ pianoKeys.style.gap = '8px';
 let writeMusic = document.createElement('div');
 writeMusic.style.display = 'flex';
 writeMusic.style.flexDirection = 'column';
-writeMusic.alignItems = 'center';
+writeMusic.style.alignItems = 'center';
 
 let titleWriteMusic = document.createElement('h2');
 titleWriteMusic.textContent = 'Write your own music';
@@ -33,6 +34,11 @@ titleWriteMusic.style.marginTop = '36px';
 let inputWriteMusic = document.createElement('input');
 inputWriteMusic.type = 'text';
 inputWriteMusic.style.borderRadius = '5px';
+
+let inputHepl = document.createElement('span');
+inputHepl.textContent = 'only the keys from a piano keyboard';
+inputHepl.style.fontSize = '8px';
+inputHepl.style.marginTop = '4px';
 
 //keys-notes
 let keys = [
@@ -46,6 +52,8 @@ let keys = [
 ];
 
 //key
+// eslint-disable-next-line no-unused-vars
+let isEditing = false;
 for (let key of keys) {
   let keyPiano = document.createElement('div');
   keyPiano.style.display = 'flex';
@@ -90,6 +98,7 @@ for (let key of keys) {
   editBlock.style.borderRadius = '5px';
 
   keyPianoEdit.addEventListener('click', () => {
+    isEditing = true;
     editBlockNote.style.display = 'flex';
     inputEdit.focus();
   });
@@ -120,7 +129,7 @@ for (let key of keys) {
   let saveHepl = document.createElement('span');
   saveHepl.textContent = 'for save press Enter';
   saveHepl.style.fontSize = '8px';
-  saveHepl.style.marginTop = '8px';
+  saveHepl.style.marginTop = '4px';
 
   //hover effect
 
@@ -134,6 +143,9 @@ for (let key of keys) {
   // hover and play sound
 
   keyPiano.addEventListener('mousedown', () => {
+    if (isEditing) {
+      return;
+    }
     keyPiano.style.background = '#5b627e';
     keyPiano.style.boxShadow = '';
     sound(key.soundKey);
@@ -147,7 +159,7 @@ for (let key of keys) {
   let pressKey = false;
 
   document.addEventListener('keydown', (e) => {
-    if (pressKey) {
+    if (pressKey || isEditing) {
       return;
     }
     pressKey = true;
@@ -186,6 +198,7 @@ for (let key of keys) {
   //html div write music
   writeMusic.appendChild(titleWriteMusic);
   writeMusic.appendChild(inputWriteMusic);
+  writeMusic.appendChild(inputHepl);
 }
 
 //Function
@@ -202,6 +215,7 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
     if (newKey === key.key.toUpperCase() || newKey === '') {
       inputEdit.value = key.key.toUpperCase();
       editBlockNote.style.display = 'none';
+      isEditing = false;
       return;
     }
 
@@ -221,6 +235,7 @@ function eventEditBlock(e, inputEdit, key, keys, editBlockNote, keyPianoNote) {
     inputEdit.value = key.key;
     keyPianoNote.textContent = key.key;
     editBlockNote.style.display = 'none';
+    isEditing = false;
   }
 }
 
