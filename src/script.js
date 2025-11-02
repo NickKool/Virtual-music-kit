@@ -33,12 +33,32 @@ titleWriteMusic.style.marginTop = '36px';
 
 let inputWriteMusic = document.createElement('input');
 inputWriteMusic.type = 'text';
+inputWriteMusic.value = 'ASDFG';
 inputWriteMusic.style.borderRadius = '5px';
 
 let inputHepl = document.createElement('span');
 inputHepl.textContent = 'only the keys from a piano keyboard';
 inputHepl.style.fontSize = '8px';
 inputHepl.style.marginTop = '4px';
+
+let buttonWrite = document.createElement('button');
+buttonWrite.textContent = 'Play';
+buttonWrite.style.fontSize = '12px';
+buttonWrite.style.marginTop = '4px';
+buttonWrite.style.background = 'black';
+buttonWrite.style.color = 'white';
+buttonWrite.style.borderRadius = '5px';
+buttonWrite.style.cursor = 'pointer';
+buttonWrite.style.border = '0px';
+
+buttonWrite.addEventListener('mouseover', () => {
+  buttonWrite.style.background = 'grey';
+  buttonWrite.style.color = 'black';
+});
+buttonWrite.addEventListener('mouseout', () => {
+  buttonWrite.style.background = 'black';
+  buttonWrite.style.color = 'white';
+});
 
 //keys-notes
 let keys = [
@@ -53,6 +73,7 @@ let keys = [
 
 //key
 // eslint-disable-next-line no-unused-vars
+let writeInput = [];
 let isEditing = false;
 for (let key of keys) {
   let keyPiano = document.createElement('div');
@@ -177,6 +198,35 @@ for (let key of keys) {
     }
   });
 
+  //write music
+
+  inputWriteMusic.addEventListener('keydown', (e) => {
+    const maxLength = keys.length * 2;
+    if (e.code === key.code) {
+      pressKey = true;
+    }
+    if (
+      e.key === 'Backspace' ||
+      e.key === 'Delete' ||
+      e.key === 'ArrowLeft' ||
+      e.key === 'ArrowRight'
+    ) {
+      return;
+    }
+    if (e.key.toUpperCase() !== key.key) {
+      e.preventDefault();
+      return;
+    }
+
+    if (inputWriteMusic.value.length >= maxLength) {
+      e.preventDefault();
+      return;
+    }
+    inputWriteMusic.value += key.key;
+    e.preventDefault();
+    writeInput.push(inputWriteMusic.value);
+  });
+
   //add in html base block
   document.body.appendChild(h1);
   document.body.appendChild(pianoKeys);
@@ -199,7 +249,9 @@ for (let key of keys) {
   writeMusic.appendChild(titleWriteMusic);
   writeMusic.appendChild(inputWriteMusic);
   writeMusic.appendChild(inputHepl);
+  writeMusic.appendChild(buttonWrite);
 }
+console.log(writeInput);
 
 //Function
 
