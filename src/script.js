@@ -355,3 +355,18 @@ function sound(s) {
   oscillator.start();
   oscillator.stop(audioCtx.currentTime + 0.2);
 }
+
+//adaptive for keys
+function sizeKeys() {
+  const keyWidth = window.innerWidth < 442 ? 20 : 50;
+  keys.forEach((key) => {
+    const keyDiv = document.getElementById(key.key);
+    if (keyDiv) {
+      keyDiv.style.width = `${keyWidth}px`;
+      keyDiv.style.height = `${keyWidth * 6}px`;
+    }
+  });
+}
+
+sizeKeys();
+window.addEventListener('resize', sizeKeys);
