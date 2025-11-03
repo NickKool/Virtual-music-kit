@@ -52,10 +52,16 @@ buttonWrite.style.cursor = 'pointer';
 buttonWrite.style.border = '0px';
 
 buttonWrite.addEventListener('mouseover', () => {
+  if (buttonWrite.disabled) {
+    return;
+  }
   buttonWrite.style.background = 'grey';
   buttonWrite.style.color = 'black';
 });
 buttonWrite.addEventListener('mouseout', () => {
+  if (buttonWrite.disabled) {
+    return;
+  }
   buttonWrite.style.background = 'black';
   buttonWrite.style.color = 'white';
 });
@@ -63,10 +69,20 @@ buttonWrite.addEventListener('mouseout', () => {
 let playMusic = false;
 
 buttonWrite.addEventListener('click', () => {
+  if (playMusic) {
+    return;
+  }
+
+  playMusic = true;
+  inputWriteMusic.disabled = true;
+  buttonWrite.disabled = true;
+  buttonWrite.style.background = 'grey';
+  buttonWrite.style.cursor = 'not-allowed';
+
   let writeMusicArray = inputWriteMusic.value.split('');
   let start = 0;
   const interval = 400;
-  writeMusicArray.forEach((music) => {
+  writeMusicArray.forEach((music, index) => {
     let keyKey = keys.find((k) => k.key === music);
     if (keyKey) {
       let musicId = document.getElementById(keyKey.key);
@@ -79,12 +95,20 @@ buttonWrite.addEventListener('click', () => {
           setTimeout(() => {
             musicId.style.background = 'white';
             musicId.style.boxShadow = '0 10px 10px grey';
+
+            if (index === writeMusicArray.length - 1) {
+              playMusic = false;
+              inputWriteMusic.disabled = false;
+              buttonWrite.disabled = false;
+              buttonWrite.style.background = 'black';
+              buttonWrite.style.color = 'white';
+              buttonWrite.style.cursor = 'pointer';
+            }
           }, 200);
         }, start);
         start += interval;
       }
     }
-    playMusic = false;
   });
 });
 
@@ -217,10 +241,7 @@ for (let key of keys) {
   // hover and play sound
 
   keyPiano.addEventListener('mousedown', () => {
-    if (!playMusic) {
-      return;
-    }
-    if (isEditing) {
+    if (isEditing || playMusic) {
       return;
     }
     keyPiano.style.background = '#5b627e';
@@ -236,10 +257,7 @@ for (let key of keys) {
   let pressKey = false;
 
   document.addEventListener('keydown', (e) => {
-    if (!playMusic) {
-      return;
-    }
-    if (pressKey || isEditing) {
+    if (pressKey || isEditing || playMusic) {
       return;
     }
     pressKey = true;
