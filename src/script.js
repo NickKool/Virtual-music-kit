@@ -60,6 +60,58 @@ buttonWrite.addEventListener('mouseout', () => {
   buttonWrite.style.color = 'white';
 });
 
+let playMusic = false;
+
+buttonWrite.addEventListener('click', () => {
+  let writeMusicArray = inputWriteMusic.value.split('');
+  let start = 0;
+  const interval = 400;
+  writeMusicArray.forEach((music) => {
+    let keyKey = keys.find((k) => k.key === music);
+    if (keyKey) {
+      let musicId = document.getElementById(keyKey.key);
+      if (musicId) {
+        setTimeout(() => {
+          musicId.style.background = '#5b627e';
+          musicId.style.boxShadow = '';
+          sound(keyKey.soundKey);
+
+          setTimeout(() => {
+            musicId.style.background = 'white';
+            musicId.style.boxShadow = '0 10px 10px grey';
+          }, 200);
+        }, start);
+        start += interval;
+      }
+    }
+    playMusic = false;
+  });
+});
+
+inputWriteMusic.addEventListener('keydown', (e) => {
+  let keyKey = keys.find((k) => k.key === e.key.toUpperCase());
+  const maxLength = keys.length * 2;
+  if (
+    e.key === 'Backspace' ||
+    e.key === 'Delete' ||
+    e.key === 'ArrowLeft' ||
+    e.key === 'ArrowRight'
+  ) {
+    return;
+  }
+  if (!keyKey) {
+    e.preventDefault();
+    return;
+  }
+
+  if (inputWriteMusic.value.length >= maxLength) {
+    e.preventDefault();
+    return;
+  }
+  inputWriteMusic.value += keyKey.key;
+  e.preventDefault();
+});
+
 //keys-notes
 let keys = [
   { key: 'A', code: 'KeyA', soundKey: '261.63' },
@@ -77,6 +129,7 @@ let pressKey = false;
 let isEditing = false;
 for (let key of keys) {
   let keyPiano = document.createElement('div');
+  keyPiano.id = key.key;
   keyPiano.style.display = 'flex';
   keyPiano.style.flexDirection = 'column';
   keyPiano.style.alignItems = 'center';
@@ -136,7 +189,7 @@ for (let key of keys) {
   //event editBlock
 
   inputEdit.addEventListener('input', () => {
-    inputEdit.value = inputEdit.value.replace(/[А-Яа-яЁё]/g, '');
+    inputEdit.value = inputEdit.value.replace(/[^A-Za-z]/g, '');
   });
 
   inputEdit.addEventListener('keydown', (e) => {
@@ -164,6 +217,9 @@ for (let key of keys) {
   // hover and play sound
 
   keyPiano.addEventListener('mousedown', () => {
+    if (!playMusic) {
+      return;
+    }
     if (isEditing) {
       return;
     }
@@ -180,6 +236,9 @@ for (let key of keys) {
   let pressKey = false;
 
   document.addEventListener('keydown', (e) => {
+    if (!playMusic) {
+      return;
+    }
     if (pressKey || isEditing) {
       return;
     }
@@ -222,44 +281,6 @@ for (let key of keys) {
   writeMusic.appendChild(inputHepl);
   writeMusic.appendChild(buttonWrite);
 }
-
-inputWriteMusic.addEventListener('keydown', (e) => {
-  let keyKey = keys.find((k) => k.key === e.key.toUpperCase());
-  const maxLength = keys.length * 2;
-  if (
-    e.key === 'Backspace' ||
-    e.key === 'Delete' ||
-    e.key === 'ArrowLeft' ||
-    e.key === 'ArrowRight'
-  ) {
-    return;
-  }
-  if (!keyKey) {
-    e.preventDefault();
-    return;
-  }
-
-  if (inputWriteMusic.value.length >= maxLength) {
-    e.preventDefault();
-    return;
-  }
-  inputWriteMusic.value += keyKey.key;
-  e.preventDefault();
-});
-buttonWrite.addEventListener('click', () => {
-  let writeMusicArray = inputWriteMusic.value.split('');
-  let start = 0;
-  const interval = 400;
-  writeMusicArray.forEach((music) => {
-    let keyKey = keys.find((k) => k.key === music);
-    if (keyKey) {
-      setTimeout(() => {
-        sound(keyKey.soundKey);
-      }, start);
-      start += interval;
-    }
-  });
-});
 
 //Function
 
